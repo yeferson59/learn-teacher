@@ -1,0 +1,105 @@
+@import "../styles/globals.css";
+
+@layer base {
+  :root {
+    @apply font-sans;
+  }
+
+  body {
+    @apply grid place-items-center min-w-[320px] min-h-screen relative m-0 bg-background text-foreground;
+  }
+}
+
+/* Fondo dinámico y gamificado con partículas flotantes */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.08;
+  background-image: 
+    radial-gradient(circle at 25% 25%, hsl(var(--primary) / 0.3) 2px, transparent 2px),
+    radial-gradient(circle at 75% 75%, hsl(var(--chart-3) / 0.3) 2px, transparent 2px),
+    radial-gradient(circle at 50% 50%, hsl(var(--chart-2) / 0.3) 1px, transparent 1px);
+  background-size: 100px 100px, 120px 120px, 80px 80px;
+  background-position: 0 0, 40px 40px, 20px 20px;
+  animation: floatParticles 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Gradientes vibrantes de fondo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: 
+    radial-gradient(circle at 15% 15%, hsl(var(--primary) / 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, hsl(var(--chart-3) / 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, hsl(var(--chart-2) / 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, hsl(var(--accent) / 0.10) 0%, transparent 35%);
+  animation: pulseBackground 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Animación de partículas flotantes */
+@keyframes floatParticles {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+/* Animación de pulso del fondo */
+@keyframes pulseBackground {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Animación de entrada suave */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animación de brillo para elementos interactivos */
+@keyframes shine {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Clase para elementos con brillo */
+.shine-effect {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--primary) / 0.3) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shine 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+  }
+}
